@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora's 18th Birthday! 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #FF6B9D, #FFC75F, #845EC2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .flower-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .flower {
+            font-size: 4em;
+            animation: sway 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .flower:nth-child(1) { animation-delay: 0s; }
+        .flower:nth-child(2) { animation-delay: 0.3s; }
+        .flower:nth-child(3) { animation-delay: 0.6s; }
+        .flower:nth-child(4) { animation-delay: 0.9s; }
+        .flower:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-15px); }
+        }
+
+        .message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #555;
+            margin: 30px 0;
+            animation: fadeIn 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fun-facts {
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFF5E1 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            animation: slideUp 0.8s ease-out 0.8s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fun-facts p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .fun-facts strong {
+            color: #FF6B9D;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.6s ease-out 1.2s both;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(135deg, #FF6B9D, #FF8E72);
+            color: white;
+        }
+
+        .btn-celebrate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-surprise {
+            background: linear-gradient(135deg, #FFC75F, #F9A825);
+            color: white;
+        }
+
+        .btn-surprise:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(249, 168, 37, 0.4);
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .easter-egg {
+            font-size: 5em;
+            margin-top: 20px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .surprise-box {
+            background: linear-gradient(135deg, #845EC2, #D65DB1);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            line-height: 1.8;
+            animation: slideUp 0.8s ease-out both;
+        }
+
+        .surprise-box strong {
+            color: #FFE5EC;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .flower {
+                font-size: 3em;
+            }
+
+            .message {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 HAPPY 18TH BIRTHDAY 🎉</h1>
+        <p class="subtitle">Flora, You're officially an adult! 🌸</p>
+
+        <div class="flower-container">
+            <div class="flower">🌸</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌹</div>
+        </div>
+
+        <div class="message">
+            <p>You know what's amazing? You didn't just turn 18...</p>
+            <p><strong>You became officially cool! 😎</strong></p>
+            <p>Welcome to adulthood, where the responsibilities are real but the fun is just getting started!</p>
+        </div>
+
+        <div class="fun-facts">
+            <p><strong>🎂 Fun Fact:</strong> You're now old enough to make all your own decisions (and mistakes too, but we won't judge 😄)</p>
+            <p><strong>🎪 Pro Tip:</strong> Adults also get to eat cake for breakfast on their birthday. Science says so.</p>
+            <p><strong>🌸 Easter Special:</strong> Just like Easter flowers bloom in spring, you're blooming into an amazing adult!</p>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-celebrate" onclick="celebrate()">🎈 Celebrate with Confetti!</button>
+            <button class="btn-surprise" onclick="showSurprise()">🎁 Tap for a Surprise!</button>
+        </div>
+
+        <div id="surpriseBox" class="surprise-box hidden">
+            <p>✨ Here's the truth: <strong>You've always been amazing, and 18 is just a number that finally catches up to how awesome you already are!</strong> ✨</p>
+            <p style="margin-top: 15px;">Now go out there and conquer the world... but first, cake! 🍰</p>
+            <div class="easter-egg">🐰</div>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            createConfetti();
+            playConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#FFC75F', '#845EC2', '#FF8E72', '#D65DB1'];
+            const confettiPieces = 50;
+
+            for (let i = 0; i < confettiPieces; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = ['🌸', '🌼', '🎉', '🎊', '⭐'][Math.floor(Math.random() * 5)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+                confetti.style.opacity = Math.random() * 0.5 + 0.5;
+                document.body.appendChild(confetti);
+
+                animateConfetti(confetti);
+            }
+        }
+
+        function animateConfetti(confetti) {
+            let y = -10;
+            let x = parseFloat(confetti.style.left);
+            let velocity = Math.random() * 3 + 2;
+            let sway = (Math.random() - 0.5) * 2;
+
+            const animate = () => {
+                y += velocity;
+                x += sway;
+                confetti.style.top = y + 'px';
+                confetti.style.left = x + '%';
+                confetti.style.opacity = Math.max(0, parseFloat(confetti.style.opacity) - 0.01);
+
+                if (y < window.innerHeight && parseFloat(confetti.style.opacity) > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    confetti.remove();
+                }
+            };
+
+            animate();
+        }
+
+        function playConfetti() {
+            // Trigger multiple bursts
+            setTimeout(() => createConfetti(), 200);
+            setTimeout(() => createConfetti(), 400);
+        }
+
+        function showSurprise() {
+            const surpriseBox = document.getElementById('surpriseBox');
+            surpriseBox.classList.toggle('hidden');
+            if (!surpriseBox.classList.contains('hidden')) {
+                celebrate();
+            }
+        }
+
+        // Auto-start with a subtle hint
+        window.addEventListener('load', () => {
+            console.log('🌸 Welcome to Flora\'s 18th Birthday Celebration! 🌸');
+        });
+    </script>
+</body>
+</html>
